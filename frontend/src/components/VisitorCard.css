@@ -1,0 +1,256 @@
+.visitor-card-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.card-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  justify-content: center;
+}
+
+.print-button {
+  background: linear-gradient(135deg, #ff8c42 0%, #ffa500 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.print-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 140, 66, 0.3);
+}
+
+.printable-card {
+  background: white;
+  border: 3px solid #333;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+.card-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 400px;
+}
+
+.card-left {
+  padding: 30px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-right: 2px solid #ddd;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-right {
+  padding: 30px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.company-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 3px solid #ff8c42;
+}
+
+.company-logo {
+  font-size: 2.5rem;
+}
+
+.company-info h1 {
+  font-size: 1.8rem;
+  color: #333;
+  margin: 0;
+  font-weight: 700;
+}
+
+.company-name {
+  color: #ff8c42;
+  font-size: 0.9rem;
+  margin: 4px 0 0 0;
+  font-weight: 600;
+}
+
+.visitor-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 3px;
+}
+
+.detail-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  word-break: break-word;
+}
+
+.qr-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.qr-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.qr-code-wrapper {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  border: 2px solid #e9ecef;
+}
+
+.qr-code-wrapper canvas {
+  display: block;
+}
+
+.qr-instruction {
+  font-size: 0.8rem;
+  color: #999;
+  text-align: center;
+  margin: 0;
+  font-weight: 500;
+}
+
+.card-footer {
+  background: #333;
+  color: white;
+  padding: 15px 30px;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.card-footer p {
+  margin: 4px 0;
+}
+
+.card-info {
+  background: white;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  padding: 30px;
+  margin-top: 20px;
+}
+
+.card-info h3 {
+  font-size: 1.3rem;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.info-block {
+  padding: 15px;
+  background: #fff8f3;
+  border-radius: 6px;
+  border-left: 4px solid #ff8c42;
+}
+
+.info-block label {
+  font-weight: 600;
+  color: #ff8c42;
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-block p {
+  color: #333;
+  margin: 0;
+  word-break: break-word;
+}
+
+@media (max-width: 768px) {
+  .card-content {
+    grid-template-columns: 1fr;
+  }
+
+  .card-left {
+    border-right: none;
+    border-bottom: 2px solid #ddd;
+  }
+
+  .card-right {
+    padding: 20px;
+  }
+
+  .company-header {
+    margin-bottom: 20px;
+  }
+
+  .company-info h1 {
+    font-size: 1.5rem;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .card-controls {
+    display: none;
+  }
+
+  .card-info {
+    display: none;
+  }
+
+  .visitor-card-container {
+    max-width: 100%;
+  }
+
+  .printable-card {
+    box-shadow: none;
+    border-width: 1px;
+    margin: 0;
+    page-break-inside: avoid;
+  }
+
+  body {
+    background: white;
+  }
+}
